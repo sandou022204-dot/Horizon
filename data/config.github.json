@@ -1,33 +1,75 @@
 {
   "ai": {
     "provider": "gemini",
-    "model": "gemini-helium",
+    "model": "gemini-3.5-flash-lite",
     "api_key_env": "GOOGLE_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 2,
-    "languages": ["zh"],
-    "analysis_concurrency": 2,
-    "enrichment_concurrency": 2
+    "throttle_sec": 6,
+    "languages": [
+      "zh"
+    ],
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1
   },
   "processing": {
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
     "profile_settings": {
-      "tech-news": { "threshold": 7.0, "topic_dedup": true },
-      "tech-blog": { "threshold": 4.0, "topic_dedup": false }
+      "tech-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 4.0,
+        "topic_dedup": false
+      }
     }
   },
   "sources": {
     "github": [
-      { "type": "trending", "enabled": true, "category": "github-trending", "profile": "tech-news" }
+      {
+        "type": "trending",
+        "enabled": true,
+        "category": "github-trending",
+        "profile": "tech-news"
+      }
     ],
-    "hackernews": { "enabled": true, "fetch_top_stories": 30, "min_score": 150, "profile": "tech-news" },
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 15,
+      "min_score": 150,
+      "profile": "tech-news"
+    },
     "rss": [
-      { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "enabled": true, "category": "ai-tools", "profile": "tech-news" },
-      { "name": "阮一峰的网络日志", "url": "https://www.ruanyifeng.com/blog/atom.xml", "enabled": true, "category": "tech", "profile": "tech-blog" },
-      { "name": "少数派", "url": "https://sspai.com/feed", "enabled": true, "category": "tech", "profile": "tech-news" },
-      { "name": "selfh.st", "url": "https://selfh.st/rss/", "enabled": true, "category": "self-hosting", "profile": "tech-news" }
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "enabled": true,
+        "category": "ai-tools",
+        "profile": "tech-news"
+      },
+      {
+        "name": "阮一峰的网络日志",
+        "url": "https://www.ruanyifeng.com/blog/atom.xml",
+        "enabled": true,
+        "category": "tech",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "少数派",
+        "url": "https://sspai.com/feed",
+        "enabled": true,
+        "category": "tech",
+        "profile": "tech-news"
+      },
+      {
+        "name": "selfh.st",
+        "url": "https://selfh.st/rss/",
+        "enabled": true,
+        "category": "self-hosting",
+        "profile": "tech-news"
+      }
     ],
     "google_news": {
       "enabled": true,
@@ -35,18 +77,25 @@
       "language": "zh",
       "country": "CN",
       "ceid": null,
-      "max_results": 50,
+      "max_results": 20,
       "category": "news",
       "profile": "tech-news"
     }
   },
-  "collection": { "time_window_hours": 24 },
+  "collection": {
+    "time_window_hours": 24
+  },
   "digest": {
     "max_items": 20,
-    "profile_order": ["tech-news", "tech-blog"],
+    "profile_order": [
+      "tech-news",
+      "tech-blog"
+    ],
     "category_groups": {},
     "default_group": "other",
     "default_group_limit": null
   },
-  "webhook": { "enabled": false }
+  "webhook": {
+    "enabled": false
+  }
 }
