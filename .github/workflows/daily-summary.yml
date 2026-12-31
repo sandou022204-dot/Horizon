@@ -31,7 +31,11 @@ jobs:
         run: uv sync
 
       - name: Prepare GitHub Actions config
-        run: cp data/config.github.json data/config.json
+        env:
+          HORIZON_SUBSCRIBERS: ${{ secrets.HORIZON_SUBSCRIBERS }}
+        run: |
+          cp data/config.github.json data/config.json
+          python3 -c "import json,os; subs=[s.strip() for s in os.environ.get('HORIZON_SUBSCRIBERS','').split(',') if s.strip()]; json.dump(subs, open('data/subscribers.json','w'))"
 
       - name: Run Horizon
         env:
